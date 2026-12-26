@@ -4,7 +4,9 @@
 
 Ten visits are booked for tomorrow. A simulated call checks whether someone will be home, records the problem and landmark, and decides whether to dispatch a technician, hold capacity or ask a person to intervene. All data is fictional. No phone number or paid API is required for the demo.
 
-[Flow diagram](docs/Agent-flow.pdf) · [One-page integration design](docs/Integration-design.pdf) · [Eight case results](results/cases.json) · [Ten bilingual JSONL examples](data/training.jsonl) · [Test workflow](../../actions)
+[Flow diagram](docs/Agent-flow.pdf) · [One-page integration design](docs/Integration-design.pdf) · [Eight case results](results/cases.json) · [Ten bilingual JSONL examples](data/training.jsonl) · [Verified test run](https://github.com/shashanks672/shramii-voice-agent/actions/runs/51977815816)
+
+**Verified in GitHub Actions** · All 30 tests passed, including the PostgreSQL and MongoDB integration test. The [live database output](results/database.json) contains the eight-row dispatch list, the saved V08 document and all three review matches.
 
 ## Try it
 

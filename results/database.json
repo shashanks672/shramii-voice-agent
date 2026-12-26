@@ -1,0 +1,161 @@
+{
+  "tomorrow": [
+    [
+      "Mira",
+      "09:00",
+      "V01",
+      "Neha",
+      "confirmed"
+    ],
+    [
+      "Mira",
+      "11:00",
+      "W01",
+      "Asha",
+      "standby"
+    ],
+    [
+      "Mira",
+      "14:00",
+      "V04",
+      "Ravi",
+      "rescheduled"
+    ],
+    [
+      "Mira",
+      "16:00",
+      "W03",
+      "Nila",
+      "standby"
+    ],
+    [
+      "Dev",
+      "09:00",
+      "V02",
+      "Kabir",
+      "confirmed"
+    ],
+    [
+      "Dev",
+      "11:00",
+      "W02",
+      "Jay",
+      "standby"
+    ],
+    [
+      "Dev",
+      "16:00",
+      "V10",
+      "Uma",
+      "confirmed"
+    ],
+    [
+      "Arun",
+      "09:00",
+      "V03",
+      "Anu",
+      "confirmed"
+    ]
+  ],
+  "sample": {
+    "_id": "fcf2e145-df80-4888-9a9b-63b8ee4f862c:day:V08",
+    "faq": null,
+    "key": "1",
+    "date": "2026-12-27",
+    "path": [
+      "calling",
+      "detail",
+      "decision",
+      "human"
+    ],
+    "reply": "A burning smell from the oven, near Bus Stand, 2 pm.",
+    "visit": "V08",
+    "fields": {
+      "slot": "14",
+      "intent": "visit",
+      "urgent": true,
+      "problem": "A burning smell from the oven",
+      "landmark": "Bus Stand",
+      "question": null
+    },
+    "ticket": {
+      "visit": "V08",
+      "reason": "Potential hazard. Escalate immediately and pause dispatch.",
+      "status": "open",
+      "priority": "urgent",
+      "phone_allowed": true
+    },
+    "blocked": false,
+    "decision": {
+      "code": "urgent",
+      "human": true,
+      "action": "reserve",
+      "reason": "Potential hazard. Escalate immediately and pause dispatch.",
+      "target": null,
+      "suppress": false
+    },
+    "original": [
+      "T3",
+      "14"
+    ],
+    "scenario": "day",
+    "transcript": [
+      {
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+        "speaker": "agent"
+      },
+      {
+        "text": "1",
+        "speaker": "customer"
+      },
+      {
+        "text": "Thanks for confirming. Let’s check the details.",
+        "speaker": "agent"
+      },
+      {
+        "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English.",
+        "speaker": "agent"
+      },
+      {
+        "text": "A burning smell from the oven, near Bus Stand, 2 pm.",
+        "speaker": "customer"
+      },
+      {
+        "text": "This needs urgent human attention. I am escalating it now.",
+        "speaker": "agent"
+      }
+    ]
+  },
+  "handoffs": [
+    {
+      "visit": "V06",
+      "ticket": {
+        "visit": "V06",
+        "reason": "No single definite time. Ask a person to clarify.",
+        "status": "open",
+        "priority": "normal",
+        "phone_allowed": true
+      }
+    },
+    {
+      "visit": "V08",
+      "ticket": {
+        "visit": "V08",
+        "reason": "Potential hazard. Escalate immediately and pause dispatch.",
+        "status": "open",
+        "priority": "urgent",
+        "phone_allowed": true
+      }
+    },
+    {
+      "visit": "V09",
+      "ticket": {
+        "visit": "V09",
+        "reason": "Customer will be away. Release tomorrow’s slot and arrange a new date.",
+        "status": "open",
+        "priority": "normal",
+        "phone_allowed": true
+      }
+    }
+  ]
+}

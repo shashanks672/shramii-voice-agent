@@ -20,7 +20,7 @@ jobs:
       - name: Start Ollama on the runner
         run: |
           docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama
-          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:11434/api/tags
+          curl --retry 25 --retry-all-errors --max-time 8 --retry-delay 2 -fsS http://127.0.0.1:11434/api/tags
           docker exec ollama ollama pull qwen2.5:3b 2>pull.log || { tail -c 500 pull.log; exit 1; }
       - run: python -m scripts.verify_model
       - if: always()

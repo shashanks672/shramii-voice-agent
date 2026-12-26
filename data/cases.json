@@ -1,0 +1,10 @@
+[
+  ["7","","invalid_key"],
+  [null,"","no_answer"],
+  ["1","Actually, I will not be home","away"],
+  ["1","Come sometime after lunch, maybe","unclear_time"],
+  ["3","Washer leaks, near City Park, 9 am.","slot_full"],
+  ["1","There is a burning smell from my appliance.","urgent"],
+  ["1","How much will the repair cost?","unknown_faq"],
+  ["1","Do not call me again","opt_out"]
+]

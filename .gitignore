@@ -1,0 +1,11 @@
+.venv/
+.env*
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.pyc
+runtime/
+*.log
+*.mp4
+*.zip
+node_modules/

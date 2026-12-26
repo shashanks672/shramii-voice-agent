@@ -1,0 +1,187 @@
+{
+  "capture": "Local LangSmith run tree via LangChain callbacks",
+  "inputs": {
+    "visit": "V02",
+    "original": [
+      "T2",
+      "09"
+    ],
+    "key": "1",
+    "reply": "Washer leaks, near City Park, 9 am. What is the inspection fee?",
+    "available": [],
+    "blocked": false
+  },
+  "outputs": {
+    "visit": "V02",
+    "original": [
+      "T2",
+      "09"
+    ],
+    "key": "1",
+    "reply": "Washer leaks, near City Park, 9 am. What is the inspection fee?",
+    "blocked": false,
+    "available": [],
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thanks for confirming. Let’s check the details."
+      },
+      {
+        "speaker": "agent",
+        "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English."
+      },
+      {
+        "speaker": "customer",
+        "text": "Washer leaks, near City Park, 9 am. What is the inspection fee?"
+      },
+      {
+        "speaker": "agent",
+        "text": "The inspection fee is ₹249. Parts and repairs are quoted separately."
+      },
+      {
+        "speaker": "agent",
+        "text": "Your visit is confirmed for tomorrow at 09:00 IST."
+      }
+    ],
+    "fields": {
+      "problem": "Washer leaks",
+      "landmark": "City Park",
+      "slot": "09",
+      "intent": "visit",
+      "urgent": false,
+      "question": "What is the inspection fee?"
+    },
+    "faq": {
+      "source": "fee",
+      "answer": "The inspection fee is ₹249. Parts and repairs are quoted separately."
+    },
+    "decision": {
+      "code": "confirmed",
+      "reason": "Details complete. Keep the requested time.",
+      "action": "book",
+      "human": false,
+      "target": [
+        "T2",
+        "09"
+      ],
+      "suppress": false
+    },
+    "path": [
+      "calling",
+      "detail",
+      "decision"
+    ]
+  },
+  "run": {
+    "name": "repair-success",
+    "id": "3f43f056-17e2-4206-9888-cc2355c9066d",
+    "type": "chain",
+    "start": "2026-12-26T16:27:52.448988+00:00",
+    "end": "2026-12-26T16:27:52.458581+00:00",
+    "error": null,
+    "children": [
+      {
+        "name": "calling",
+        "id": "01a2b32e-1902-7701-b814-726758d237cf",
+        "type": "chain",
+        "start": "2026-12-26T16:27:52.450843+00:00",
+        "end": "2026-12-26T16:27:52.451911+00:00",
+        "error": null,
+        "children": [
+          {
+            "name": "after_call",
+            "id": "01a2b32e-1903-7a12-a628-47b60d3823c6",
+            "type": "chain",
+            "start": "2026-12-26T16:27:52.451590+00:00",
+            "end": "2026-12-26T16:27:52.451867+00:00",
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "detail",
+        "id": "01a2b32e-1904-79f1-8c90-c3794b3c90ba",
+        "type": "chain",
+        "start": "2026-12-26T16:27:52.452259+00:00",
+        "end": "2026-12-26T16:27:52.457662+00:00",
+        "error": null,
+        "children": [
+          {
+            "name": "RunnableSequence",
+            "id": "01a2b32e-1907-7bf0-9589-6e28caf7388c",
+            "type": "chain",
+            "start": "2026-12-26T16:27:52.455137+00:00",
+            "end": "2026-12-26T16:27:52.456991+00:00",
+            "error": null,
+            "children": [
+              {
+                "name": "ChatPromptTemplate",
+                "id": "01a2b32e-1907-7bf0-9589-6e38a39b995e",
+                "type": "prompt",
+                "start": "2026-12-26T16:27:52.455688+00:00",
+                "end": "2026-12-26T16:27:52.456072+00:00",
+                "error": null,
+                "children": []
+              },
+              {
+                "name": "parse_local",
+                "id": "01a2b32e-1908-7942-95dc-4825f90c9ac8",
+                "type": "chain",
+                "start": "2026-12-26T16:27:52.456142+00:00",
+                "end": "2026-12-26T16:27:52.456541+00:00",
+                "error": null,
+                "children": []
+              },
+              {
+                "name": "PydanticOutputParser",
+                "id": "01a2b32e-1908-7942-95dc-483e80f22a1c",
+                "type": "parser",
+                "start": "2026-12-26T16:27:52.456603+00:00",
+                "end": "2026-12-26T16:27:52.456978+00:00",
+                "error": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "faq_retrieval",
+            "id": "01a2b32e-1909-7151-a28e-c2edf9cdc3f2",
+            "type": "chain",
+            "start": "2026-12-26T16:27:52.457100+00:00",
+            "end": "2026-12-26T16:27:52.457612+00:00",
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "decision",
+        "id": "01a2b32e-1909-7151-a28e-c2fc870b90c6",
+        "type": "chain",
+        "start": "2026-12-26T16:27:52.457884+00:00",
+        "end": "2026-12-26T16:27:52.458448+00:00",
+        "error": null,
+        "children": [
+          {
+            "name": "RunnableCallable",
+            "id": "01a2b32e-190a-7a00-abb7-7c52e38ed7e0",
+            "type": "chain",
+            "start": "2026-12-26T16:27:52.458210+00:00",
+            "end": "2026-12-26T16:27:52.458434+00:00",
+            "error": null,
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

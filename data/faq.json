@@ -1,0 +1,6 @@
+[
+  {"id":"fee","terms":["inspection fee","inspection charge","inspection cost","visit fee","visit charge","cost of the inspection","जांच शुल्क","जाँच शुल्क","विज़िट फीस"], "en":"The inspection fee is ₹249. Parts and repairs are quoted separately.", "hi":"जाँच शुल्क ₹249 है। पुर्जों और मरम्मत की कीमत अलग है।"},
+  {"id":"hours","terms":["working hours","opening hours","service hours","what slots","time slots","समय स्लॉट","काम के घंटे"],"en":"Visits start at 9 am, 11 am, 2 pm or 4 pm, subject to availability.","hi":"उपलब्धता के अनुसार सुबह 9 या 11 बजे, दोपहर 2 या शाम 4 बजे आ सकते हैं।"},
+  {"id":"cancel","terms":["cancellation fee","cancel charge","cancellation charge","रद्द करने का शुल्क"],"en":"Cancelling before the technician leaves is free.","hi":"तकनीशियन के निकलने से पहले रद्द करना मुफ़्त है।"},
+  {"id":"pay","terms":["payment methods","how can i pay","pay by upi","भुगतान कैसे","यूपीआई"],"en":"We accept UPI or cash after the visit.","hi":"विज़िट के बाद यूपीआई या नकद भुगतान कर सकते हैं।"}
+]

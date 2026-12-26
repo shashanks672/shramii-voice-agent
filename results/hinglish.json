@@ -1,0 +1,61 @@
+{
+  "visit": "V04",
+  "original": [
+    "T1",
+    "11"
+  ],
+  "key": "1",
+  "reply": "Fridge kharab hai, mandir ke paas, 11 baje.",
+  "blocked": false,
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+    },
+    {
+      "speaker": "customer",
+      "text": "1"
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for confirming. Let’s check the details."
+    },
+    {
+      "speaker": "agent",
+      "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English."
+    },
+    {
+      "speaker": "customer",
+      "text": "Fridge kharab hai, mandir ke paas, 11 baje."
+    },
+    {
+      "speaker": "agent",
+      "text": "Your visit is confirmed for tomorrow at 11:00 IST."
+    }
+  ],
+  "fields": {
+    "problem": "Fridge kharab hai",
+    "landmark": "mandir",
+    "slot": "11",
+    "intent": "visit",
+    "urgent": false,
+    "question": null
+  },
+  "faq": null,
+  "decision": {
+    "code": "confirmed",
+    "reason": "Details complete. Keep the requested time.",
+    "action": "book",
+    "human": false,
+    "target": [
+      "T1",
+      "11"
+    ],
+    "suppress": false
+  },
+  "path": [
+    "calling",
+    "detail",
+    "decision"
+  ]
+}

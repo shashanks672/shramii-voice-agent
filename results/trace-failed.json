@@ -1,0 +1,91 @@
+{
+  "capture": "Local LangSmith run tree via LangChain callbacks",
+  "inputs": {
+    "visit": "V02",
+    "original": [
+      "T2",
+      "09"
+    ],
+    "key": "1",
+    "reply": "Washer leaks, near City Park, 9 am. What is the inspection fee?",
+    "available": [],
+    "blocked": false
+  },
+  "outputs": null,
+  "run": {
+    "name": "repair-failed",
+    "id": "44e679b8-b06e-4d63-943b-2abeaa0ae164",
+    "type": "chain",
+    "start": "2026-12-26T16:27:52.460565+00:00",
+    "end": "2026-12-26T16:27:52.471796+00:00",
+    "error": "OutputParserException('Invalid json output: malformed response\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/",
+    "children": [
+      {
+        "name": "calling",
+        "id": "01a2b32e-190d-73f2-926f-e1e8519ff2ae",
+        "type": "chain",
+        "start": "2026-12-26T16:27:52.461406+00:00",
+        "end": "2026-12-26T16:27:52.461964+00:00",
+        "error": null,
+        "children": [
+          {
+            "name": "after_call",
+            "id": "01a2b32e-190d-73f2-926f-e1f3a731af25",
+            "type": "chain",
+            "start": "2026-12-26T16:27:52.461716+00:00",
+            "end": "2026-12-26T16:27:52.461947+00:00",
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "detail",
+        "id": "01a2b32e-190e-79d3-8b01-89f2e43a46a1",
+        "type": "chain",
+        "start": "2026-12-26T16:27:52.462167+00:00",
+        "end": "2026-12-26T16:27:52.469937+00:00",
+        "error": "OutputParserException('Invalid json output: malformed response\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/",
+        "children": [
+          {
+            "name": "RunnableSequence",
+            "id": "01a2b32e-190e-79d3-8b01-8a0fe977286f",
+            "type": "chain",
+            "start": "2026-12-26T16:27:52.462509+00:00",
+            "end": "2026-12-26T16:27:52.468904+00:00",
+            "error": "OutputParserException('Invalid json output: malformed response\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/",
+            "children": [
+              {
+                "name": "ChatPromptTemplate",
+                "id": "01a2b32e-190e-79d3-8b01-8a16361a6234",
+                "type": "prompt",
+                "start": "2026-12-26T16:27:52.462772+00:00",
+                "end": "2026-12-26T16:27:52.463085+00:00",
+                "error": null,
+                "children": []
+              },
+              {
+                "name": "FakeListChatModel",
+                "id": "01a2b32e-190f-7923-a12a-52108ffec6c7",
+                "type": "llm",
+                "start": "2026-12-26T16:27:52.463299+00:00",
+                "end": "2026-12-26T16:27:52.465575+00:00",
+                "error": null,
+                "children": []
+              },
+              {
+                "name": "PydanticOutputParser",
+                "id": "01a2b32e-1911-78b3-9638-a7e5c4659fac",
+                "type": "parser",
+                "start": "2026-12-26T16:27:52.465704+00:00",
+                "end": "2026-12-26T16:27:52.468381+00:00",
+                "error": "OutputParserException('Invalid json output: malformed response\\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

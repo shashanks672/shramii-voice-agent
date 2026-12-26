@@ -1,0 +1,493 @@
+[
+  {
+    "case": 1,
+    "expected": "invalid_key",
+    "passed": true,
+    "visit": "V04",
+    "original": [
+      "T1",
+      "11"
+    ],
+    "key": "7",
+    "reply": "",
+    "blocked": false,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "7"
+      },
+      {
+        "speaker": "agent",
+        "text": "Invalid key. Please choose 1, 2 or 3."
+      }
+    ],
+    "decision": {
+      "code": "invalid_key",
+      "reason": "Invalid key. Keep the booking for one retry.",
+      "action": "reserve",
+      "human": false,
+      "target": null,
+      "suppress": false
+    },
+    "path": [
+      "calling",
+      "decision"
+    ]
+  },
+  {
+    "case": 2,
+    "expected": "no_answer",
+    "passed": true,
+    "visit": "V04",
+    "original": [
+      "T1",
+      "11"
+    ],
+    "key": null,
+    "reply": "",
+    "blocked": false,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "system",
+        "text": "No answer."
+      }
+    ],
+    "decision": {
+      "code": "no_answer",
+      "reason": "No answer. Hold the booking for a limited retry.",
+      "action": "reserve",
+      "human": false,
+      "target": null,
+      "suppress": false
+    },
+    "path": [
+      "calling",
+      "decision"
+    ]
+  },
+  {
+    "case": 3,
+    "expected": "away",
+    "passed": true,
+    "visit": "V04",
+    "original": [
+      "T1",
+      "11"
+    ],
+    "key": "1",
+    "reply": "Actually, I will not be home",
+    "blocked": false,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thanks for confirming. Let’s check the details."
+      },
+      {
+        "speaker": "agent",
+        "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English."
+      },
+      {
+        "speaker": "customer",
+        "text": "Actually, I will not be home"
+      },
+      {
+        "speaker": "agent",
+        "text": "We won't send a technician tomorrow. Our team will help arrange a new day."
+      }
+    ],
+    "fields": {
+      "problem": null,
+      "landmark": null,
+      "slot": null,
+      "intent": "away",
+      "urgent": false,
+      "question": null
+    },
+    "faq": null,
+    "decision": {
+      "code": "away",
+      "reason": "Customer will be away. Release tomorrow’s slot and arrange a new date.",
+      "action": "release",
+      "human": true,
+      "target": null,
+      "suppress": false
+    },
+    "ticket": {
+      "visit": "V04",
+      "priority": "normal",
+      "phone_allowed": true,
+      "reason": "Customer will be away. Release tomorrow’s slot and arrange a new date.",
+      "status": "open"
+    },
+    "path": [
+      "calling",
+      "detail",
+      "decision",
+      "human"
+    ]
+  },
+  {
+    "case": 4,
+    "expected": "unclear_time",
+    "passed": true,
+    "visit": "V04",
+    "original": [
+      "T1",
+      "11"
+    ],
+    "key": "1",
+    "reply": "Come sometime after lunch, maybe",
+    "blocked": false,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thanks for confirming. Let’s check the details."
+      },
+      {
+        "speaker": "agent",
+        "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English."
+      },
+      {
+        "speaker": "customer",
+        "text": "Come sometime after lunch, maybe"
+      },
+      {
+        "speaker": "agent",
+        "text": "A team member will clarify the details before a visit."
+      }
+    ],
+    "fields": {
+      "problem": null,
+      "landmark": null,
+      "slot": null,
+      "intent": "visit",
+      "urgent": false,
+      "question": null
+    },
+    "faq": null,
+    "decision": {
+      "code": "unclear_time",
+      "reason": "No single definite time. Ask a person to clarify.",
+      "action": "reserve",
+      "human": true,
+      "target": null,
+      "suppress": false
+    },
+    "ticket": {
+      "visit": "V04",
+      "priority": "normal",
+      "phone_allowed": true,
+      "reason": "No single definite time. Ask a person to clarify.",
+      "status": "open"
+    },
+    "path": [
+      "calling",
+      "detail",
+      "decision",
+      "human"
+    ]
+  },
+  {
+    "case": 5,
+    "expected": "slot_full",
+    "passed": true,
+    "visit": "V04",
+    "original": [
+      "T1",
+      "11"
+    ],
+    "key": "3",
+    "reply": "Washer leaks, near City Park, 9 am.",
+    "blocked": false,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "3"
+      },
+      {
+        "speaker": "agent",
+        "text": "Let’s check another time for tomorrow."
+      },
+      {
+        "speaker": "agent",
+        "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English."
+      },
+      {
+        "speaker": "customer",
+        "text": "Washer leaks, near City Park, 9 am."
+      },
+      {
+        "speaker": "agent",
+        "text": "That time is full. Our team will help you choose another time."
+      }
+    ],
+    "fields": {
+      "problem": "Washer leaks",
+      "landmark": "City Park",
+      "slot": "09",
+      "intent": "visit",
+      "urgent": false,
+      "question": null
+    },
+    "faq": null,
+    "decision": {
+      "code": "slot_full",
+      "reason": "All three technicians are busy. Hold the original slot for review.",
+      "action": "reserve",
+      "human": true,
+      "target": null,
+      "suppress": false
+    },
+    "ticket": {
+      "visit": "V04",
+      "priority": "normal",
+      "phone_allowed": true,
+      "reason": "All three technicians are busy. Hold the original slot for review.",
+      "status": "open"
+    },
+    "path": [
+      "calling",
+      "detail",
+      "decision",
+      "human"
+    ]
+  },
+  {
+    "case": 6,
+    "expected": "urgent",
+    "passed": true,
+    "visit": "V04",
+    "original": [
+      "T1",
+      "11"
+    ],
+    "key": "1",
+    "reply": "There is a burning smell from my appliance.",
+    "blocked": false,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thanks for confirming. Let’s check the details."
+      },
+      {
+        "speaker": "agent",
+        "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English."
+      },
+      {
+        "speaker": "customer",
+        "text": "There is a burning smell from my appliance."
+      },
+      {
+        "speaker": "agent",
+        "text": "This needs urgent human attention. I am escalating it now."
+      }
+    ],
+    "fields": {
+      "problem": "There is a burning smell from my appliance",
+      "landmark": null,
+      "slot": null,
+      "intent": "visit",
+      "urgent": true,
+      "question": null
+    },
+    "faq": null,
+    "decision": {
+      "code": "urgent",
+      "reason": "Potential hazard. Escalate immediately and pause dispatch.",
+      "action": "reserve",
+      "human": true,
+      "target": null,
+      "suppress": false
+    },
+    "ticket": {
+      "visit": "V04",
+      "priority": "urgent",
+      "phone_allowed": true,
+      "reason": "Potential hazard. Escalate immediately and pause dispatch.",
+      "status": "open"
+    },
+    "path": [
+      "calling",
+      "detail",
+      "decision",
+      "human"
+    ]
+  },
+  {
+    "case": 7,
+    "expected": "unknown_faq",
+    "passed": true,
+    "visit": "V04",
+    "original": [
+      "T1",
+      "11"
+    ],
+    "key": "1",
+    "reply": "How much will the repair cost?",
+    "blocked": false,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thanks for confirming. Let’s check the details."
+      },
+      {
+        "speaker": "agent",
+        "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English."
+      },
+      {
+        "speaker": "customer",
+        "text": "How much will the repair cost?"
+      },
+      {
+        "speaker": "agent",
+        "text": "I don't know that from our FAQ. A team member will help."
+      }
+    ],
+    "fields": {
+      "problem": null,
+      "landmark": null,
+      "slot": null,
+      "intent": "visit",
+      "urgent": false,
+      "question": "How much will the repair cost?"
+    },
+    "faq": {
+      "source": null,
+      "answer": "I don't know that from our FAQ. A team member will help."
+    },
+    "decision": {
+      "code": "unknown_faq",
+      "reason": "No verified answer. Send the question to a person.",
+      "action": "reserve",
+      "human": true,
+      "target": null,
+      "suppress": false
+    },
+    "ticket": {
+      "visit": "V04",
+      "priority": "normal",
+      "phone_allowed": true,
+      "reason": "No verified answer. Send the question to a person.",
+      "status": "open"
+    },
+    "path": [
+      "calling",
+      "detail",
+      "decision",
+      "human"
+    ]
+  },
+  {
+    "case": 8,
+    "expected": "opt_out",
+    "passed": true,
+    "visit": "V04",
+    "original": [
+      "T1",
+      "11"
+    ],
+    "key": "1",
+    "reply": "Do not call me again",
+    "blocked": false,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thanks for confirming. Let’s check the details."
+      },
+      {
+        "speaker": "agent",
+        "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English."
+      },
+      {
+        "speaker": "customer",
+        "text": "Do not call me again"
+      },
+      {
+        "speaker": "agent",
+        "text": "We will stop calling you."
+      }
+    ],
+    "fields": {
+      "problem": null,
+      "landmark": null,
+      "slot": null,
+      "intent": "opt_out",
+      "urgent": false,
+      "question": null
+    },
+    "faq": null,
+    "decision": {
+      "code": "opt_out",
+      "reason": "Stop calls. Review the existing booking without phoning.",
+      "action": "reserve",
+      "human": true,
+      "target": null,
+      "suppress": true
+    },
+    "ticket": {
+      "visit": "V04",
+      "priority": "normal",
+      "phone_allowed": false,
+      "reason": "Stop calls. Review the existing booking without phoning.",
+      "status": "open"
+    },
+    "path": [
+      "calling",
+      "detail",
+      "decision",
+      "human"
+    ]
+  }
+]

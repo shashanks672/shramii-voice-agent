@@ -1,0 +1,73 @@
+{
+  "engine": "PostgreSQL 17.5 / PGlite",
+  "day": "2026-12-27",
+  "counts": {
+    "customers": 14,
+    "technicians": 3,
+    "visits": 14,
+    "waiting_list": 4,
+    "call_responses": 18,
+    "schedule": 11,
+    "outbox": 22
+  },
+  "rows": [
+    {
+      "technician": "Mira",
+      "start_ist": "09:00",
+      "visit_id": "V01",
+      "customer": "Neha",
+      "state": "confirmed"
+    },
+    {
+      "technician": "Mira",
+      "start_ist": "11:00",
+      "visit_id": "W01",
+      "customer": "Asha",
+      "state": "standby"
+    },
+    {
+      "technician": "Mira",
+      "start_ist": "14:00",
+      "visit_id": "V04",
+      "customer": "Ravi",
+      "state": "rescheduled"
+    },
+    {
+      "technician": "Mira",
+      "start_ist": "16:00",
+      "visit_id": "W03",
+      "customer": "Nila",
+      "state": "standby"
+    },
+    {
+      "technician": "Dev",
+      "start_ist": "09:00",
+      "visit_id": "V02",
+      "customer": "Kabir",
+      "state": "confirmed"
+    },
+    {
+      "technician": "Dev",
+      "start_ist": "11:00",
+      "visit_id": "W02",
+      "customer": "Jay",
+      "state": "standby"
+    },
+    {
+      "technician": "Dev",
+      "start_ist": "16:00",
+      "visit_id": "V10",
+      "customer": "Uma",
+      "state": "confirmed"
+    },
+    {
+      "technician": "Arun",
+      "start_ist": "09:00",
+      "visit_id": "V03",
+      "customer": "Anu",
+      "state": "confirmed"
+    }
+  ],
+  "duplicateSlotSQLSTATE": "23505",
+  "duplicateVisitSQLSTATE": "23505"
+}

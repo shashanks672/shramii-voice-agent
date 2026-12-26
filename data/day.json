@@ -1,0 +1,21 @@
+{
+  "technicians": {"T1": "Mira", "T2": "Dev", "T3": "Arun"},
+  "visits": [
+    ["V01","Neha","T1","09","1","फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, सुबह 9 बजे।"],
+    ["V02","Kabir","T2","09","1","Washer leaks, near City Park, 9 am. What is the inspection fee?"],
+    ["V03","Anu","T3","09","1","Fan rattles, opposite Lake School, 9 am."],
+    ["V04","Ravi","T1","11","3","Fridge is noisy, near Metro Gate 2, 2 pm."],
+    ["V05","Isha","T2","11","2",""],
+    ["V06","Zoya","T3","11","1","Come sometime after lunch, maybe"],
+    ["V07","Aman","T2","14",null,""],
+    ["V08","Lina","T3","14","1","A burning smell from the oven, near Bus Stand, 2 pm."],
+    ["V09","Sam","T1","16","1","Actually, I will not be home"],
+    ["V10","Uma","T2","16","1","AC leaks, beside North Mall, 4 pm."]
+  ],
+  "waiting": [
+    ["W01","Asha","11","Dryer stops","Blue Park"],
+    ["W02","Jay","11","Microwave is noisy","Hill School"],
+    ["W03","Nila","16","TV flickers","Library Road"],
+    ["W04","Adi","09","Fan squeaks","West Market"]
+  ]
+}

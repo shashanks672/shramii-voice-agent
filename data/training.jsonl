@@ -1,0 +1,10 @@
+{"input": "Washer leaks, near City Park, 11 am.", "output": {"problem": "Washer leaks", "landmark": "City Park", "slot": "11", "intent": "visit", "urgent": false, "question": null}}
+{"input": "फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, सुबह 9 बजे।", "output": {"problem": "फ्रिज ठंडा नहीं हो रहा", "landmark": "मंदिर", "slot": "09", "intent": "visit", "urgent": false, "question": null}}
+{"input": "AC is noisy, opposite Metro Gate, 2 pm.", "output": {"problem": "AC is noisy", "landmark": "Metro Gate", "slot": "14", "intent": "visit", "urgent": false, "question": null}}
+{"input": "पंखा खराब है, स्कूल के सामने, शाम 4 बजे।", "output": {"problem": "पंखा खराब है", "landmark": "स्कूल", "slot": "16", "intent": "visit", "urgent": false, "question": null}}
+{"input": "Actually, I will not be home", "output": {"problem": null, "landmark": null, "slot": null, "intent": "away", "urgent": false, "question": null}}
+{"input": "ओवन से जलने की गंध आ रही है, बाजार के पास, दोपहर 2 बजे।", "output": {"problem": "ओवन से जलने की गंध आ रही है", "landmark": "बाजार", "slot": "14", "intent": "visit", "urgent": true, "question": null}}
+{"input": "Come sometime after lunch, maybe", "output": {"problem": null, "landmark": null, "slot": null, "intent": "visit", "urgent": false, "question": null}}
+{"input": "कृपया फोन मत करो", "output": {"problem": null, "landmark": null, "slot": null, "intent": "opt_out", "urgent": false, "question": null}}
+{"input": "How much will the repair cost?", "output": {"problem": null, "landmark": null, "slot": null, "intent": "visit", "urgent": false, "question": "How much will the repair cost?"}}
+{"input": "मशीन खराब है, बैंक के पास, सुबह 11 बजे। जाँच शुल्क कितना है?", "output": {"problem": "मशीन खराब है", "landmark": "बैंक", "slot": "11", "intent": "visit", "urgent": false, "question": "जाँच शुल्क कितना है?"}}

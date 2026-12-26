@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visit desk · Mock repair calls</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#152f31;font:16px/1.48 -apple-system,BlinkMacSystemFont,sans-serif}
+header,main{max-width:1180px;margin:auto;padding:22px 4%}header,.flex,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #ccd5cf}h1{font-size:clamp(32px,5vw,54px);line-height:1.06;margin:13px 0;letter-spacing:-.045em}
+h2{font-size:20px;margin:0 0 14px}small,.micro,th{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#476564}
+b.brand{font-size:20px}p{margin:8px 0 16px}.columns{display:grid;grid-template-columns: .95fr 1.25fr;gap:20px}article{padding:25px;background:#fff;border:1px solid #dee5de;border-radius:18px;min-width:0}
+button,textarea{font:inherit;color:inherit;border:1px solid #c8d5d0;background:white;border-radius:10px;padding:10px 14px}button{cursor:pointer;font-weight:550}button:hover,button:focus-visible{border-color:#057d6d;outline:2px solid #96d2be}
+button[aria-pressed=true],.primary{background:#103e3e;color:white;border-color:#103e3e}
+nav button{background:none;border:none}textarea{display:block;resize:vertical;width:100%;margin:6px 0 14px}
+.tag{background:#d6f4db;border-radius:6px;padding:5px 9px;display:inline-block;font-size:13px;font-weight:600}
+.amber{background:#fff1cd;color:#775017}.red{background:#ffe2d8;color:#8f2d20}
+pre{overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#143536;color:#d0f9dd;padding:18px;border-radius:12px;font:14px/1.55 ui-monospace,monospace}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:11px 8px;border-bottom:1px solid #e2e7e1;vertical-align:top}
+.log{padding:10px 0;border-bottom:1px solid #e2e7e1}.fine{font-size:14px;color:#506565}article+article{margin:0}.view{margin-top:24px}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600}button:disabled{opacity:.6}.scroll{overflow:auto}
+@media(max-width:780px){.columns{grid-template-columns:1fr}article{padding:18px}nav{gap:0}nav button{padding:9px}}
+</style>
+<header><b class="brand">◖)) &nbsp; Visit desk</b><nav><button aria-pressed="true" data-id="call">Try a call</button><button data-id="day">Schedule</button><button data-id="tests">Test cases</button></nav><small>Mock data only</small></header>
+<main>
+<section id="call" class="view"><small id="mode">Repair service</small>
+<h1>Confirm a repair visit</h1><p>Try Ravi’s 11 am booking. Each call starts with the original schedule. All 9 am slots are full.</p>
+<div class="columns"><article><h2>Customer response</h2><p id="menu">Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.</p>
+<div id="keys" class="flex"><button data-key="1" aria-pressed="true">1 Confirm</button><button data-key="2">2 Cancel</button><button data-key="3">3 Move</button><button data-key="7">7</button><button data-key="">No answer</button></div>
+<p id="ask" class="fine">Describe the problem, landmark and preferred time in Hindi or English.</p>
+<textarea id="reply" rows="4" maxlength="500" aria-label="Customer reply">Washer leaks, near City Park, 11 am. What is the inspection fee?</textarea>
+<div class="flex"><button class="primary" id="run">Run call →</button><button id="listen">Hear menu</button></div>
+<p class="fine">Local preview only. Calls here do not modify the day plan.</p>
+<small>Try another reply</small><div class="flex" id="examples" style="margin-top:10px"><button>Hindi</button><button>Urgent</button><button>Full slot</button><button>Unknown price</button></div>
+</article><article aria-live="polite" id="result"><h2>Call record</h2><p>Run a call to see the conversation, extracted fields and scheduling decision.</p></article></div></section>
+<section class="view" id="day" hidden></section><section class="view" id="tests" hidden></section>
+</main>
+<script>
+const el=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const pretty=d=>'<pre>'+esc(JSON.stringify(d,null,2))+'</pre>';
+let key='1',demo;
+function page(id){document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.id));
+function select(k){key=k;document.querySelectorAll('#keys button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===k));el('ask').hidden=el('reply').hidden=!['1','3'].includes(k)}
+document.querySelectorAll('#keys button').forEach(b=>b.onclick=()=>select(b.dataset.key));
+function load(k,r){page('call');select(k||'');el('reply').value=r;el('result').innerHTML='<h2>Call record</h2>Ready to run.'}
+el('listen').onclick=()=>{if(!window.speechSynthesis){el('listen').textContent='Speech unavailable';return}speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(el('menu').textContent))};
+document.querySelectorAll('#examples button').forEach((b,i)=>b.onclick=()=>{if(!demo)return;const c=[{key:'1',reply:'फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, सुबह 11 बजे।'},demo.cases[5],demo.cases[4],demo.cases[6]][i];load(c.key,c.reply)});
+function render(c){
+ const d=c.decision;
+ return '<small>'+esc(c.path.join(' → '))+'</small><h2 style="margin-top:10px">'+esc(d.code.replaceAll('_',' '))+' &nbsp;<span class="tag '+(d.human?'amber':'')+'">'+(d.human?'Human review':esc(d.action))+'</span></h2><p>'+esc(d.reason)+'</p>'+
+ c.transcript.map(t=>'<div class="log"><small>'+esc(t.speaker)+'</small><br>'+esc(t.text)+'</div>').join('')+
+ (c.faq?'<p class="fine">FAQ source · '+esc(c.faq.source||'No match')+'</p>':'')+
+ (c.fields?pretty(c.fields):'')+(c.ticket?'<strong>Handoff</strong>'+pretty(c.ticket):'')}
+el('run').onclick=async()=>{el('run').disabled=true;el('result').textContent='Running the graph…';try{
+ const r=await fetch('/api/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key||null,reply:el('reply').hidden?'':el('reply').value})});
+ const c=await r.json();el('result').innerHTML=r.ok?render(c):esc(c.error)
+ }catch{el('result').textContent='Cannot reach the local Python server.'}finally{el('run').disabled=false}};
+async function init(){
+ const r=await fetch('/api/demo');demo=await r.json();const d=demo.day;
+ el('mode').textContent='Simulator · '+demo.mode;
+ el('day').innerHTML='<small>'+esc(d.date)+' · IST · Local rules</small><h1>Tomorrow’s visits</h1><p>'+d.schedule.length+' dispatches · '+d.holds.length+' held slots · '+d.waiting.filter(w=>w.assigned).length+' taken from standby</p><article class="scroll"><table><tr><th>Technician</th><th>Start</th><th>Visit</th><th>Customer</th><th>Decision</th></tr>'+
+ d.schedule.map(([t,s,v,n,a])=>'<tr><td>'+esc(d.technicians[t])+'</td><td>'+esc(s)+':00</td><td>'+esc(v)+'</td><td>'+esc(n)+'</td><td><span class="tag">'+esc(a)+'</span></td></tr>').join('')+'</table><p>Held · '+d.holds.map(([t,s,v])=>esc(v+' / '+d.technicians[t]+' '+s+':00')).join(' · ')+'</p></article><article style="margin-top:18px"><h2>Call records</h2>'+d.calls.map(c=>'<details><summary>'+esc(c.visit+' · '+c.decision.code)+'</summary>'+render(c)+'</details>').join('')+'</article>';
+ el('tests').innerHTML='<small>Independent scenarios · Local rules</small><h1>'+demo.cases.filter(c=>c.passed).length+' of 8 passed</h1><article>'+demo.cases.map(c=>'<details><summary>'+c.case+' &nbsp; '+esc(c.reply|| (c.key?'Pressed '+c.key:'No answer'))+' &nbsp; <span class="tag">'+esc(c.decision.code)+'</span></summary>'+render(c)+'<button data-case="'+c.case+'">Load in simulator</button></details>').join('')+'</article>';
+ document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{let c=demo.cases[Number(b.dataset.case)-1];load(c.key,c.reply)})
+}
+init().catch(()=>el('mode').textContent='Start the app with python -m agent web');
+</script></html>

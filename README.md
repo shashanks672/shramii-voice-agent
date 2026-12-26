@@ -4,9 +4,24 @@
 
 Ten visits are booked for tomorrow. A simulated call checks whether someone will be home, records the problem and landmark, and decides whether to dispatch a technician, hold capacity or ask a person to intervene. All data is fictional. No phone number or paid API is required for the demo.
 
+[**Watch or download the three-minute demo**](https://github.com/shashanks672/shramii-voice-agent/raw/refs/heads/main/docs/Shramii-Voice-AI-Demo.mp4) · [Video file](docs/Shramii-Voice-AI-Demo.mp4)
+
 [Flow diagram](docs/Agent-flow.pdf) · [One-page integration design](docs/Integration-design.pdf) · [Eight case results](results/cases.json) · [Ten bilingual JSONL examples](data/training.jsonl) · [Verified test run](https://github.com/shashanks672/shramii-voice-agent/actions/runs/51977815816)
 
 **Verified in GitHub Actions** · All 30 tests passed, including the PostgreSQL and MongoDB integration test. The [live database output](results/database.json) contains the eight-row dispatch list, the saved V08 document and all three review matches.
+
+**Model check** · [Qwen 2.5 3B on a CPU runner](https://github.com/shashanks672/shramii-voice-agent/actions/runs/51978404321) extracted a washer issue from an English reply. The agent confirmed the visit, retrieved the inspection fee and escalated a separate Hindi hazard report. Inspect [the two logged calls](results/model.json).
+
+### Demo chapters
+
+| Time | What to look for |
+| --- | --- |
+| 0:00 | Calling menu, language handling and validated fields |
+| 0:40 | FAQ pricing, customer reversal, a full slot and an urgent handoff |
+| 1:20 | Eight test scenarios and compatible standby assignments |
+| 1:40 | PostgreSQL schema, unique slot protection, query and results |
+| 2:10 | MongoDB call document and human review query |
+| 2:30 | Successful and failed traces, integration and verification |
 
 ## Try it
 
@@ -48,7 +63,7 @@ python -m agent web --ollama
 python -m agent day --ollama --db
 ```
 
-The second command opens the simulator. Stop it before running the batch. The batch with `--db` requires the two services below. With `--ollama`, the LangChain chat adapter sends the prompt and a JSON schema to Qwen. The parser validates the model output. The web simulator applies the model to **Try a call** only. The reproducible fixtures use the local parser by default, which runs bilingual patterns through the same LangChain prompt and Pydantic output parser. This default makes no LLM or telephony request.
+The second command opens the simulator. Use `python -m scripts.verify_model` for the standalone live model check. Stop it before running the batch. The batch with `--db` requires the two services below. With `--ollama`, the LangChain chat adapter sends the prompt and a JSON schema to Qwen. The parser validates the model output. The web simulator applies the model to **Try a call** only. The reproducible fixtures use the local parser by default, which runs bilingual patterns through the same LangChain prompt and Pydantic output parser. This default makes no LLM or telephony request.
 
 ## How a call works
 

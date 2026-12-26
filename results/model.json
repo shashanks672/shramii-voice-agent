@@ -1,0 +1,136 @@
+{
+  "english": {
+    "visit": "V04",
+    "original": [
+      "T1",
+      "11"
+    ],
+    "key": "1",
+    "reply": "Washer leaks, near City Park, 11 am. What is the inspection fee?",
+    "blocked": false,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thanks for confirming. Let’s check the details."
+      },
+      {
+        "speaker": "agent",
+        "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English."
+      },
+      {
+        "speaker": "customer",
+        "text": "Washer leaks, near City Park, 11 am. What is the inspection fee?"
+      },
+      {
+        "speaker": "agent",
+        "text": "The inspection fee is ₹249. Parts and repairs are quoted separately."
+      },
+      {
+        "speaker": "agent",
+        "text": "Your visit is confirmed for tomorrow at 11:00 IST."
+      }
+    ],
+    "fields": {
+      "problem": "Washer leaks",
+      "landmark": "near City Park",
+      "slot": "11",
+      "intent": "visit",
+      "urgent": false,
+      "question": "What is the inspection fee?"
+    },
+    "faq": {
+      "source": "fee",
+      "answer": "The inspection fee is ₹249. Parts and repairs are quoted separately."
+    },
+    "decision": {
+      "code": "confirmed",
+      "reason": "Details complete. Keep the requested time.",
+      "action": "book",
+      "human": false,
+      "target": [
+        "T1",
+        "11"
+      ],
+      "suppress": false
+    },
+    "path": [
+      "calling",
+      "detail",
+      "decision"
+    ]
+  },
+  "hindi": {
+    "visit": "V04",
+    "original": [
+      "T1",
+      "11"
+    ],
+    "key": "1",
+    "reply": "ओवन से जलने की गंध आ रही है।",
+    "blocked": false,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thanks for confirming. Let’s check the details."
+      },
+      {
+        "speaker": "agent",
+        "text": "What is the appliance problem, a nearby landmark and your preferred time (9 am, 11 am, 2 pm or 4 pm)? You can reply in Hindi or English."
+      },
+      {
+        "speaker": "customer",
+        "text": "ओवन से जलने की गंध आ रही है।"
+      },
+      {
+        "speaker": "agent",
+        "text": "This needs urgent human attention. I am escalating it now."
+      }
+    ],
+    "fields": {
+      "problem": "जलने की गंध",
+      "landmark": null,
+      "slot": null,
+      "intent": "visit",
+      "urgent": true,
+      "question": null
+    },
+    "faq": null,
+    "decision": {
+      "code": "urgent",
+      "reason": "Potential hazard. Escalate immediately and pause dispatch.",
+      "action": "reserve",
+      "human": true,
+      "target": null,
+      "suppress": false
+    },
+    "ticket": {
+      "visit": "V04",
+      "priority": "urgent",
+      "phone_allowed": true,
+      "reason": "Potential hazard. Escalate immediately and pause dispatch.",
+      "status": "open"
+    },
+    "path": [
+      "calling",
+      "detail",
+      "decision",
+      "human"
+    ]
+  }
+}
